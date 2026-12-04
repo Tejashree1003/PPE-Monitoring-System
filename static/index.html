@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPE Monitoring System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🛡️ PPE Monitor</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#monitoring">Monitoring</a>
+            <a href="#results">Results</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">WORKPLACE SAFETY</p>
+                <h1>Work Safe,<br>Stay Protected.</h1>
+                <p>Real-time human detection and PPE compliance monitoring for safer workplaces.</p>
+                <a href="#monitoring" class="hero-button">Start Monitoring</a>
+            </div>
+        </section>
+
+        <section class="monitoring-layout" id="monitoring">
+
+            <div class="panel camera-panel">
+                <h2>Live Camera Monitoring</h2>
+
+                <div class="camera-container">
+                    <img id="camera-feed" alt="Live camera feed">
+                    <div id="camera-placeholder">
+                        <span>📷</span>
+                        <p>Camera is currently stopped</p>
+                    </div>
+                </div>
+
+                <div class="camera-buttons">
+                    <button id="start-btn" class="start-button">Start Camera</button>
+                    <button id="stop-btn" class="stop-button" disabled>Stop Camera</button>
+                </div>
+
+                <p class="human-status" id="human-card">
+                    Human Detection: <strong>Waiting</strong>
+                </p>
+                <p class="system-message" id="system-status">System is ready</p>
+            </div>
+
+            <div class="panel results-panel" id="results">
+                <h2>PPE Detection Results</h2>
+
+                <div class="result-row">
+                    <span>🪖</span>
+                    <p>Safety Helmet</p>
+                    <strong id="helmet" class="status-badge waiting">Waiting</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>🧤</span>
+                    <p>Safety Gloves</p>
+                    <strong id="gloves" class="status-badge waiting">Waiting</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>🥾</span>
+                    <p>Safety Shoes</p>
+                    <strong id="safety_shoes" class="status-badge waiting">Waiting</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>🦺</span>
+                    <p>Safety Vest</p>
+                    <strong id="vest" class="status-badge waiting">Waiting</strong>
+                </div>
+
+                <div class="overall-status" id="overall-box">
+                    <p>Overall Safety Status</p>
+                    <h2 id="overall-status">WAITING</h2>
+                    <small id="overall-description">Start the camera to begin inspection</small>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>PPE Monitoring System | Powered by YOLO & Gemini AI</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

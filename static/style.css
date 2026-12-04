@@ -1,0 +1,425 @@
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf9f5;
+    color: #252b27;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    height: 72px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8df;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #204b32;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #28613e;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 270px;
+    padding: 45px 8%;
+    display: flex;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(250, 249, 245, 0.97) 0%,
+            rgba(250, 249, 245, 0.82) 38%,
+            rgba(250, 249, 245, 0.12) 100%
+        ),
+        url("https://images.unsplash.com/photo-1626885930974-4b69aa21bbf9?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    max-width: 530px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: #477452;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    line-height: 1.15;
+    color: #204b32;
+    margin-bottom: 12px;
+}
+
+.hero-content > p:not(.eyebrow) {
+    color: #444444;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #245638;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.hero-button:hover {
+    background: #173e27;
+}
+
+/* =========================
+   MONITORING SECTION
+========================= */
+
+.monitoring-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 22px;
+    padding: 35px 6%;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #e9e9e1;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.panel h2 {
+    color: #244c33;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   LIVE CAMERA
+========================= */
+
+.camera-container {
+    width: 100%;
+    height: 330px;
+    background: #202522;
+    border-radius: 7px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#camera-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+#camera-placeholder {
+    color: white;
+    text-align: center;
+}
+
+#camera-placeholder span {
+    font-size: 38px;
+}
+
+#camera-placeholder p {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* =========================
+   CAMERA BUTTONS
+========================= */
+
+.camera-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.camera-buttons button {
+    padding: 12px 23px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.start-button {
+    background: #28613e;
+    color: white;
+}
+
+.start-button:hover {
+    background: #173e27;
+}
+
+.stop-button {
+    background: white;
+    color: #a83232;
+    border: 1px solid #a83232 !important;
+}
+
+.stop-button:hover {
+    background: #f9e5e2;
+}
+
+.camera-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================
+   HUMAN DETECTION
+========================= */
+
+.human-status {
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.human-status strong {
+    color: #477452;
+}
+
+.system-message {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #777777;
+}
+
+/* =========================
+   PPE DETECTION RESULTS
+========================= */
+
+.result-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 8px;
+    border-bottom: 1px solid #eeeeea;
+}
+
+.result-row span {
+    font-size: 25px;
+    width: 42px;
+    text-align: center;
+}
+
+.result-row p {
+    flex: 1;
+    font-size: 15px;
+}
+
+.status-badge {
+    min-width: 95px;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Waiting */
+.waiting {
+    background: #f0f0ec;
+    color: #777777;
+}
+
+/* Detected */
+.detected {
+    background: #e2f1e5;
+    color: #246238;
+}
+
+/* Missing */
+.missing {
+    background: #f9e5e2;
+    color: #b42d25;
+}
+
+/* Unknown */
+.unknown {
+    background: #fff1d8;
+    color: #94620d;
+}
+
+/* =========================
+   OVERALL SAFETY STATUS
+========================= */
+
+.overall-status {
+    margin-top: 20px;
+    padding: 18px;
+    text-align: center;
+    border-radius: 7px;
+    background: #edf2e7;
+}
+
+.overall-status p {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.overall-status h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.overall-status small {
+    display: block;
+    margin-top: 7px;
+    color: #666666;
+}
+
+/* Safe */
+.overall-status.safe {
+    background: #e2f1e5;
+    color: #246238;
+}
+
+/* Unsafe */
+.overall-status.unsafe {
+    background: #f9e5e2;
+    color: #b42d25;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #204b32;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 850px) {
+
+    .monitoring-layout {
+        grid-template-columns: 1fr;
+        padding: 22px 4%;
+    }
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .hero {
+        padding: 35px 6%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .camera-container {
+        height: 260px;
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 480px) {
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .result-row p {
+        font-size: 13px;
+    }
+
+    .status-badge {
+        min-width: 78px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero {
+        min-height: 250px;
+    }
+}
